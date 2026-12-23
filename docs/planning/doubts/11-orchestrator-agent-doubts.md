@@ -1,0 +1,24 @@
+# Agent 11 Doubts: `orchestrator-agent`
+
+> **Plan File:** [`11-orchestrator-agent-plan.md`](../agents/11-orchestrator-agent-plan.md)  
+> **Status:** Resolved
+
+1. **Question:** How should Agents 12–25 be integrated into the Phase 1–5 execution DAG and Handoff Contract table?
+   - *Context / Why it matters:* `11-orchestrator-agent-plan.md` (§2–3) only models **11** agents (`P0` states `"solution-architect + all 11 plans"`, §3 is `"Exact Handoff Contracts Across All 11 Agents"`), whereas `README.md`, `docs/planning/02-selected-agents-and-skills.md`, and `docs/planning/03-orchestrated-master-plan.md` define **25** agents (including `harness-evaluation-engineer`, `site-reliability-engineer`, `ui-ux-designer`, `devops-engineer`, `static-analysis-engineer`, `sast-engineer`, `production-readiness-reviewer`, etc.). If left unresolved, Agents 12–25 have no phase-gate placement or handoff contracts in the DAG.
+   - **Resolution:** **Resolved.** Integrate Agents `12–25` into `11`'s Phase 1–5 DAG: `16/17/18/21/22/23` attach as Phase 1+ CI quality gates; `13/19` attach at Phase 2–4 observability & soak gates; `12` attaches at Phase 4 eval gate; `14/15/20/24/25` attach at Phase 5 UX/packaging/PRR/docs/i18n gates.
+
+2. **Question:** Who owns the actual implementation vs. specification handoff in Phase 5 for the HUD overlay, HITL modal, and MSIX/installer?
+   - *Context / Why it matters:* In `11-orchestrator-agent-plan.md` §2 (`PHASE5`), `P5_BUILD` assigns `(Tray/Overlay + MSIX/Installer)` to `dotnet-desktop-engineer` and `(HITL Approval Dialog)` to `loop-safety-engineer`. However, `02-selected-agents-and-skills.md` assigns HUD overlay UX and HITL modal UX to `ui-ux-designer` (`14-ui-ux-designer-plan.md`) and MSIX/portable ZIP packaging to `devops-engineer` (`15-devops-engineer-plan.md`). Without clarifying who produces specs/tokens vs. who writes XAML/PowerShell/workflows, Phase 5 parallel fan-out will have overlapping or dropped deliverables.
+   - **Resolution:** **Resolved.** Clear split: `14` (`ui-ux-designer`) produces WPF XAML `ResourceDictionary` tokens & UX specs; `02` (`dotnet-desktop-engineer`) implements WPF HUD/tray & `08` (`loop-safety-engineer`) wires HITL modal logic; `15` (`devops-engineer`) owns `release.yml`, Portable ZIP, and MSIX packaging.
+
+3. **Question:** Should `solution-architect (IPC Schema)` in Phase 2 be moved to a sequential pre-gate before `P2_BUILD` parallel fan-out, and is the wire protocol MessagePack or Protobuf (raw Named Pipe vs. gRPC)?
+   - *Context / Why it matters:* `03-orchestrated-master-plan.md` §1 leaves IPC open (`Named Pipes (or local gRPC over Named Pipe) with MessagePack/Protobuf`), while `11-orchestrator-agent-plan.md` §2 runs `solution-architect (IPC Schema)` **in parallel** with `dotnet-desktop-engineer` and `ai-engineer` inside `P2_BUILD`. If both runtime engineers start coding before the IPC schema and transport are locked, they can build incompatible pipe/MMF contracts and trigger a Phase 2 rollback.
+   - **Resolution:** **Resolved.** Move `solution-architect` (`schemas/ipc/*.proto` Protobuf contract) to a **sequential pre-gate before `P2_BUILD`** so `02` and `03` build against the locked `.proto` contract.
+
+4. **Question:** Which exact files per phase are classified as `"100% critical files"` under the Phase Definition-of-Done (`>= 80%` manifest present in `git diff --stat`)?
+   - *Context / Why it matters:* `11-orchestrator-agent-plan.md` §4 requires `>= 80%` of expected files and `100%` of critical files before advancing `GATE N PASS`, but no per-phase critical-file list exists yet. Guessing what is critical could let a phase pass with missing schemas/configs that break the next phase.
+   - **Resolution:** **Resolved.** Define `100%` critical files per phase: Phase 1 (`Jarvis.sln`, `IActuator`/PolicyGate, `KillSwitch`, `pyproject.toml`, CI workflow); Phase 2 (`schemas/ipc/*.proto`, NamedPipe/MMF bridge, UIA/OCR/OpenCV adapters); Phase 3 (Silero/Whisper/Piper pipeline); Phase 4 (`system-prompt-v1.md`, `FrugalCascadeRouter`, `ActionPlan` harness); Phase 5 (WPF HUD/HITL, `release.yml`, PRR sign-off).
+
+5. **Question:** Will parallel `Build` agents in a phase work in isolated git worktrees/branches or on a single shared working tree?
+   - *Context / Why it matters:* `11-orchestrator-agent-plan.md` §1–2 mandates parallel fan-out in isolated subagent contexts and §4–5 relies on `git diff --stat` and reverse-dependency rollback (`QA -> Security -> Build`). Concurrent edits on a single working tree risk file conflicts and make per-agent `git diff` attribution and clean phase rollback ambiguous.
+   - **Resolution:** **Resolved.** Parallel `Build` agents work in **isolated git worktrees/branches** and merge sequentially after per-agent verification, keeping `git diff` attribution and rollback clean.
