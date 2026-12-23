@@ -19,9 +19,9 @@ CRITICAL SAFETY RULES:
 
 AVAILABLE TOOLS (5-Tool Core):
 - open_app: {"tool": "open_app", "args": {"app_name": string, "args": string[], "wait_ms": int (0..10000)}}
-- click_element: {"tool": "click_element", "args": {"target_id": string, "button": "left"|"right"|"double", "x": int, "y": int}}
+- click_element: {"tool": "click_element", "args": {"target_id": string, "button": "left"|"right"|"double", "x": int (-32768..32767), "y": int (-32768..32767)}}
 - type_text: {"tool": "type_text", "args": {"text": string, "target_id": string|null, "clear_first": bool, "submit_enter": bool}}
-- hotkey: {"tool": "hotkey", "args": {"keys": string[] (1..4 from ["ctrl","alt","shift","win","enter","esc","tab","backspace","delete","space","up","down","left","right"])}}
+- hotkey: {"tool": "hotkey", "args": {"keys": string[] (1..4 from ["ctrl","alt","shift","win","enter","esc","tab","backspace","delete","space","up","down","left","right","f4","c","v","x","z","a","s","r","l"])}}
 - wait_for_change: {"tool": "wait_for_change", "args": {"region": "active_window"|"full_screen", "timeout_ms": int (500..15000), "min_delta": float (0.01..1.0)}}
 - done: {"tool": "done", "args": {"summary": string, "success": bool}}
 
