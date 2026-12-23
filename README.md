@@ -71,5 +71,8 @@ flowchart TD
 
 This repository is being built **in the open from Day 0**:
 - [`docs/planning/01-initial-concept-and-plan.md`](docs/planning/01-initial-concept-and-plan.md) — Initial concept validation, 3-tier architecture, safety model, and phased roadmap.
+- [`docs/planning/02-selected-agents-and-skills.md`](docs/planning/02-selected-agents-and-skills.md) — Exact 11 non-overlapping specialist agents & skills selected from `claude-global-library`.
+- [`docs/planning/03-orchestrated-master-plan.md`](docs/planning/03-orchestrated-master-plan.md) — Complete multi-agent orchestrated technical master plan (C#/.NET 11 + Python 3.13 hybrid split, Windows Native APIs, OpenCV, routing, context budget, harness, safety, QA).
+- [`docs/prompts/system-prompt-v1.md`](docs/prompts/system-prompt-v1.md) — Static versioned system prompt & 5-tool JSON schema for rare Tier 2 LLM escalation.
 
-> **Current Phase:** Phase 0 (Repository & Open Architecture Planning). Code implementation will begin after finalizing the detailed multi-agent architecture plan.
+> **Current Phase:** Phase 0 Complete (Open Architecture & Multi-Agent Master Plan Committed). Ready for Phase 1 implementation.

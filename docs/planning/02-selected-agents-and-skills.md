@@ -1,0 +1,24 @@
+# Selected Agents & Skills Roster — Windows Jarvis
+
+> **Source of Truth:**  
+> - `claude-global-library/knowledge-graph/_master/agents_all.json` (539 agents)  
+> - `claude-global-library/knowledge-graph/_master/skills_all.json` (1,062 skills)  
+> **Rule:** Strict non-overlapping boundaries. Every agent uses **only** its assigned skills and writes **only** its owned architecture/plan section.
+
+---
+
+## Agent & Skill Mapping
+
+| # | Agent | Domain | Assigned Skills | Exclusive Responsibility (No Mixing) |
+|:---|:---|:---|:---|:---|
+| 1 | `orchestrator-agent` | Core Orchestration | `ai-agents-core`, `system-design`, `error-handling-patterns`, `prompt-engineering-core` | Cross-agent DAG sequencing, handoff contracts, and phase-gate order |
+| 2 | `solution-architect` | System Architecture | `clean-architecture`, `system-design`, `event-driven-architecture`, `api-design-core` | Overall module boundaries, Tier 0/1/2 data flow, and interface contracts |
+| 3 | `dotnet-desktop-engineer` | `dotnet-engineering` | `windows-desktop-dotnet-core`, `csharp-language-core`, `csharp-design-patterns-core` | Windows Native OS layer: DPI awareness, `IUIAutomation`, `Windows.Media.Ocr`, DXGI/WGC capture, Win32 `SendInput`, Windows Speech/TTS |
+| 4 | `ai-engineer` | `aiml` | `ai-agents-core`, `guardrails-core`, `llm-safety-core`, `python-core` | OpenCV perception (template match, frame-diff verification), STT/TTS glue, optional Tier 2 LLM adapter |
+| 5 | `multi-model-router-architect` | Routing | `multi-model-routing-core`, `model-capability-profiling-core`, `api-orchestration-stack-core` | Tier 0 → Tier 1 → Tier 2 escalation rules, local Ollama vs optional cloud API selection |
+| 6 | `context-engineering-agent` | `context-engineering` | `context-window-optimization-core`, `differential-context-routing-core`, `multi-agent-context-isolation-core` | Minimal UIA/OCR delta context packing, token budget limits, and context isolation |
+| 7 | `prompt-generation-expert` | `aiml` / `prompt-engineering` | `prompt-engineering-core`, `prompt-generation-core` | Static System Prompt, JSON Tool Catalog schema, and untrusted-screen-data delimiters |
+| 8 | `harness-engineering-architect` | `harness-engineering` | `agent-loop-lifecycle-core`, `tool-call-mediation-core`, `stop-condition-budget-control-core`, `retry-backoff-circuit-breaker-core`, `agent-routing-dispatch-policy-core` | Runtime control loop, JSON-schema tool mediation, budget caps, retry backoff, circuit breaker |
+| 9 | `loop-safety-engineer` | `loop-engineering` | `human-in-the-loop-engineering-core`, `loop-termination-safety-core`, `feedback-control-loops-core` | `Esc` + physical mouse-move kill switch, max-step cap, stagnation detection, confirmation gates |
+| 10 | `security-defense-architect` | `cybersecurity` | `application-security-core`, `security-governance-compliance`, `llm-prompt-injection-defense` | Indirect prompt injection defense, OS allow/deny-list, API key protection, UIPI/elevation handling |
+| 11 | `qa-testing-agent` | `quality-testing` | `testing-core`, `python-core`, `error-handling-patterns`, `logging-patterns` | Triad test strategy (positive, negative, edge-case), mocked Win32/UIA/OpenCV/LLM test harness |
