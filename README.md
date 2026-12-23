@@ -73,7 +73,7 @@ This repository is being built **in the open from Day 0**:
 - [`docs/planning/01-initial-concept-and-plan.md`](docs/planning/01-initial-concept-and-plan.md) — Initial concept validation, 3-tier architecture, safety model, and phased roadmap.
 - [`docs/planning/02-selected-agents-and-skills.md`](docs/planning/02-selected-agents-and-skills.md) — Exact 11 non-overlapping specialist agents & skills selected from `claude-global-library`.
 - [`docs/planning/03-orchestrated-master-plan.md`](docs/planning/03-orchestrated-master-plan.md) — High-level multi-agent orchestrated summary.
-- [`docs/planning/agents/`](docs/planning/agents/) — **11 Individual Deep Agent Plans** (each agent wrote its own standalone plan using only its own skills):
+- [`docs/planning/agents/`](docs/planning/agents/) — **16 Individual Deep Agent Plans** (each agent wrote its own standalone plan using only its own skills):
   - [`01-solution-architect-plan.md`](docs/planning/agents/01-solution-architect-plan.md)
   - [`02-dotnet-desktop-engineer-plan.md`](docs/planning/agents/02-dotnet-desktop-engineer-plan.md)
   - [`03-ai-engineer-plan.md`](docs/planning/agents/03-ai-engineer-plan.md)
@@ -85,6 +85,11 @@ This repository is being built **in the open from Day 0**:
   - [`09-security-defense-architect-plan.md`](docs/planning/agents/09-security-defense-architect-plan.md)
   - [`10-qa-testing-agent-plan.md`](docs/planning/agents/10-qa-testing-agent-plan.md)
   - [`11-orchestrator-agent-plan.md`](docs/planning/agents/11-orchestrator-agent-plan.md)
+  - [`12-harness-evaluation-engineer-plan.md`](docs/planning/agents/12-harness-evaluation-engineer-plan.md)
+  - [`13-site-reliability-engineer-plan.md`](docs/planning/agents/13-site-reliability-engineer-plan.md)
+  - [`14-ui-ux-designer-plan.md`](docs/planning/agents/14-ui-ux-designer-plan.md)
+  - [`15-devops-engineer-plan.md`](docs/planning/agents/15-devops-engineer-plan.md)
+  - [`16-static-analysis-engineer-plan.md`](docs/planning/agents/16-static-analysis-engineer-plan.md)
 - [`docs/prompts/system-prompt-v1.md`](docs/prompts/system-prompt-v1.md) — Static versioned system prompt & 5-tool JSON schema for rare Tier 2 LLM escalation.
 
 > **Current Phase:** Phase 0 Complete (Open Architecture & Multi-Agent Master Plan Committed). Ready for Phase 1 implementation.

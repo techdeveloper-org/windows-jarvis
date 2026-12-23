@@ -1,8 +1,8 @@
 # Windows Jarvis — Orchestrated Technical Master Plan
 
 > **Status:** Complete Planning Blueprint (Ready for Phase 1 Implementation)  
-> **Orchestration Rule:** 11 non-overlapping specialist agents from `claude-global-library` (`agents_all.json` / `skills_all.json`), each reading only its own `agent.md` and assigned `SKILL.md` files.  
-> **Deep Individual Plans:** Full standalone technical specifications per agent live in [`docs/planning/agents/`](agents/) (`01` through `11`).  
+> **Orchestration Rule:** 16 non-overlapping specialist agents from `claude-global-library` (`agents_all.json` / `skills_all.json`), each reading only its own `agent.md` and assigned `SKILL.md` files.  
+> **Deep Individual Plans:** Full standalone technical specifications per agent live in [`docs/planning/agents/`](agents/) (`01` through `16`).  
 > **Target Host:** Windows 11 (`NT 10.0.26320.0`), Python `3.13.17`, .NET `11.0.101`, `15.4 GB` RAM, Intel(R) Arc(TM) Graphics.
 
 ---
