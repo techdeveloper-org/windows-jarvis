@@ -72,7 +72,19 @@ flowchart TD
 This repository is being built **in the open from Day 0**:
 - [`docs/planning/01-initial-concept-and-plan.md`](docs/planning/01-initial-concept-and-plan.md) — Initial concept validation, 3-tier architecture, safety model, and phased roadmap.
 - [`docs/planning/02-selected-agents-and-skills.md`](docs/planning/02-selected-agents-and-skills.md) — Exact 11 non-overlapping specialist agents & skills selected from `claude-global-library`.
-- [`docs/planning/03-orchestrated-master-plan.md`](docs/planning/03-orchestrated-master-plan.md) — Complete multi-agent orchestrated technical master plan (C#/.NET 11 + Python 3.13 hybrid split, Windows Native APIs, OpenCV, routing, context budget, harness, safety, QA).
+- [`docs/planning/03-orchestrated-master-plan.md`](docs/planning/03-orchestrated-master-plan.md) — High-level multi-agent orchestrated summary.
+- [`docs/planning/agents/`](docs/planning/agents/) — **11 Individual Deep Agent Plans** (each agent wrote its own standalone plan using only its own skills):
+  - [`01-solution-architect-plan.md`](docs/planning/agents/01-solution-architect-plan.md)
+  - [`02-dotnet-desktop-engineer-plan.md`](docs/planning/agents/02-dotnet-desktop-engineer-plan.md)
+  - [`03-ai-engineer-plan.md`](docs/planning/agents/03-ai-engineer-plan.md)
+  - [`04-multi-model-router-architect-plan.md`](docs/planning/agents/04-multi-model-router-architect-plan.md)
+  - [`05-context-engineering-agent-plan.md`](docs/planning/agents/05-context-engineering-agent-plan.md)
+  - [`06-prompt-generation-expert-plan.md`](docs/planning/agents/06-prompt-generation-expert-plan.md)
+  - [`07-harness-engineering-architect-plan.md`](docs/planning/agents/07-harness-engineering-architect-plan.md)
+  - [`08-loop-safety-engineer-plan.md`](docs/planning/agents/08-loop-safety-engineer-plan.md)
+  - [`09-security-defense-architect-plan.md`](docs/planning/agents/09-security-defense-architect-plan.md)
+  - [`10-qa-testing-agent-plan.md`](docs/planning/agents/10-qa-testing-agent-plan.md)
+  - [`11-orchestrator-agent-plan.md`](docs/planning/agents/11-orchestrator-agent-plan.md)
 - [`docs/prompts/system-prompt-v1.md`](docs/prompts/system-prompt-v1.md) — Static versioned system prompt & 5-tool JSON schema for rare Tier 2 LLM escalation.
 
 > **Current Phase:** Phase 0 Complete (Open Architecture & Multi-Agent Master Plan Committed). Ready for Phase 1 implementation.
