@@ -73,7 +73,7 @@ This repository is being built **in the open from Day 0**:
 - [`docs/planning/01-initial-concept-and-plan.md`](docs/planning/01-initial-concept-and-plan.md) — Initial concept validation, 3-tier architecture, safety model, and phased roadmap.
 - [`docs/planning/02-selected-agents-and-skills.md`](docs/planning/02-selected-agents-and-skills.md) — Exact 11 non-overlapping specialist agents & skills selected from `claude-global-library`.
 - [`docs/planning/03-orchestrated-master-plan.md`](docs/planning/03-orchestrated-master-plan.md) — High-level multi-agent orchestrated summary.
-- [`docs/planning/agents/`](docs/planning/agents/) — **20 Individual Deep Agent Plans** (each agent wrote its own standalone plan using only its own skills):
+- [`docs/planning/agents/`](docs/planning/agents/) — **25 Individual Deep Agent Plans** (each agent wrote its own standalone plan using only its own skills):
   - [`01-solution-architect-plan.md`](docs/planning/agents/01-solution-architect-plan.md)
   - [`02-dotnet-desktop-engineer-plan.md`](docs/planning/agents/02-dotnet-desktop-engineer-plan.md)
   - [`03-ai-engineer-plan.md`](docs/planning/agents/03-ai-engineer-plan.md)
@@ -94,6 +94,11 @@ This repository is being built **in the open from Day 0**:
   - [`18-dependency-vulnerability-analyst-plan.md`](docs/planning/agents/18-dependency-vulnerability-analyst-plan.md)
   - [`19-performance-testing-engineer-plan.md`](docs/planning/agents/19-performance-testing-engineer-plan.md)
   - [`20-production-readiness-reviewer-plan.md`](docs/planning/agents/20-production-readiness-reviewer-plan.md)
+  - [`21-sast-engineer-plan.md`](docs/planning/agents/21-sast-engineer-plan.md)
+  - [`22-ast-graph-engineer-plan.md`](docs/planning/agents/22-ast-graph-engineer-plan.md)
+  - [`23-architecture-conformance-auditor-plan.md`](docs/planning/agents/23-architecture-conformance-auditor-plan.md)
+  - [`24-technical-writer-agent-plan.md`](docs/planning/agents/24-technical-writer-agent-plan.md)
+  - [`25-i18n-l10n-engineer-plan.md`](docs/planning/agents/25-i18n-l10n-engineer-plan.md)
 - [`docs/prompts/system-prompt-v1.md`](docs/prompts/system-prompt-v1.md) — Static versioned system prompt & 5-tool JSON schema for rare Tier 2 LLM escalation.
 
 > **Current Phase:** Phase 0 Complete (Open Architecture & Multi-Agent Master Plan Committed). Ready for Phase 1 implementation.
